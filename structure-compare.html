@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M:MALL 구조 비교 3가지</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: #080810;
+  font-family: 'Noto Sans KR', 'Inter', sans-serif;
+  color: #e8e8e8;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── 헤더 ── */
+.page-header {
+  padding: 32px 40px 24px;
+  border-bottom: 1px solid #1e1e2a;
+}
+.page-title { font-size: 22px; font-weight: 300; letter-spacing: -0.02em; }
+.page-title span { color: #818cf8; }
+.page-sub { font-size: 13px; color: #666; margin-top: 6px; }
+
+/* ── 비교 레이아웃 ── */
+.compare-wrap {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  min-height: calc(100vh - 120px);
+}
+.version-col {
+  border-right: 1px solid #1a1a26;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px 20px 48px;
+}
+.version-col:last-child { border-right: none; }
+
+/* ── 버전 레이블 ── */
+.version-label {
+  width: 100%;
+  max-width: 360px;
+  margin-bottom: 24px;
+}
+.version-num {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: #444;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+.version-name {
+  font-size: 18px;
+  font-weight: 500;
+  margin-bottom: 6px;
+  line-height: 1.3;
+}
+.version-desc {
+  font-size: 12px;
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+.pros-cons {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 11px;
+}
+.pro { color: #4ade80; }
+.pro::before { content: '+ '; }
+.con { color: #f87171; }
+.con::before { content: '− '; }
+
+/* ── 폰 프레임 ── */
+.phone {
+  width: 320px;
+  height: 600px;
+  background: #111118;
+  border-radius: 36px;
+  border: 1.5px solid #252535;
+  overflow: hidden;
+  position: relative;
+  flex-shrink: 0;
+  box-shadow: 0 0 40px rgba(0,0,0,0.7), 0 0 1px rgba(100,120,200,0.2);
+}
+.phone-notch {
+  width: 100px; height: 26px;
+  background: #080810;
+  border-radius: 0 0 16px 16px;
+  margin: 0 auto;
+}
+.phone-body {
+  height: calc(100% - 26px);
+  overflow: hidden;
+  position: relative;
+}
+
+/* ── 공통 UI ── */
+.status {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 18px;
+  font-size: 10px;
+  color: #555;
+}
+.pt-pill {
+  margin: 6px 14px;
+  background: #1c2a1c;
+  border: 1px solid #1e3a1e;
+  border-radius: 10px;
+  padding: 8px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+}
+.pt-pill-amt { font-size: 14px; font-weight: 700; color: #4ade80; }
+.pt-pill-label { color: #888; }
+
+/* ── 히어로 ── */
+.hero {
+  position: relative;
+  overflow: hidden;
+}
+.hero-inner {
+  padding: 16px;
+  position: relative;
+  z-index: 1;
+}
+.hero-tag { font-size: 9px; letter-spacing: 0.18em; color: #818cf8; font-weight: 600; margin-bottom: 8px; }
+.hero-title { font-size: 17px; font-weight: 300; line-height: 1.4; }
+.hero-title em { font-style: normal; color: #818cf8; }
+.hero-sub { font-size: 10px; color: #666; margin-top: 6px; }
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, #14142a 0%, #0f0f18 60%, #141428 100%);
+}
+.hero-glow {
+  position: absolute;
+  top: -20px; right: -20px;
+  width: 150px; height: 150px;
+  background: radial-gradient(circle, rgba(129,140,248,0.15) 0%, transparent 70%);
+}
+
+/* ── 섹션 타이틀 ── */
+.sec { padding: 10px 14px 6px; font-size: 10px; letter-spacing: 0.12em; color: #444; font-weight: 600; text-transform: uppercase; }
+
+/* ── 카드 스크롤 ── */
+.card-row { display: flex; gap: 10px; overflow: hidden; padding: 0 14px 10px; }
+.mini-card {
+  flex-shrink: 0;
+  width: 100px;
+  background: #1c1c28;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.mini-card-img {
+  height: 64px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  background: linear-gradient(135deg, #1e1e30, #252540);
+  opacity: 0.8;
+}
+.mini-card-body { padding: 7px; }
+.mini-card-brand { font-size: 9px; color: #818cf8; margin-bottom: 2px; }
+.mini-card-name  { font-size: 10px; font-weight: 500; line-height: 1.3; margin-bottom: 3px; }
+.mini-card-price { font-size: 10px; color: #4ade80; }
+
+/* ── 마켓 진입 배너 ── */
+.mkt-banner {
+  margin: 0 14px 8px;
+  background: linear-gradient(120deg, #0e1e10, #121a12);
+  border: 1px solid #1e3a1e;
+  border-radius: 12px;
+  padding: 12px;
+  display: flex; align-items: center; gap: 10px;
+}
+.mkt-icon { font-size: 22px; }
+.mkt-label { font-size: 9px; color: #4ade80; letter-spacing: 0.12em; margin-bottom: 2px; }
+.mkt-title { font-size: 13px; font-weight: 500; }
+.mkt-arrow { margin-left: auto; color: #4ade80; font-size: 16px; }
+
+/* ── 탭바 ── */
+.tabbar {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  background: #111118;
+  border-top: 1px solid #1e1e2a;
+  display: flex;
+  height: 54px;
+}
+.ti {
+  flex: 1;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 3px; font-size: 9px; color: #444; cursor: default;
+}
+.ti.on { color: #818cf8; }
+.ti.on-green { color: #4ade80; }
+.ti-icon { font-size: 17px; }
+
+/* ── GNB 서비스 스위처 (버전2) ── */
+.gnb-switcher {
+  display: flex;
+  border-bottom: 1px solid #1e1e2a;
+  background: #0f0f18;
+  padding: 0 14px;
+}
+.gnb-tab {
+  flex: 1;
+  padding: 11px 0;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: #444;
+  border-bottom: 2px solid transparent;
+  letter-spacing: 0.04em;
+}
+.gnb-tab.cur { color: #e8e8e8; border-bottom-color: #e8e8e8; }
+.gnb-tab.cur-green { color: #4ade80; border-bottom-color: #4ade80; }
+
+/* ── 앱 로고 헤더 (버전2) ── */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 16px 6px;
+}
+.app-logo { font-size: 16px; font-weight: 700; letter-spacing: 0.04em; }
+.app-logo span { color: #818cf8; }
+
+/* ── 오픈마켓 홈 (버전2 active=market) ── */
+.timedeal-card {
+  margin: 0 14px 8px;
+  background: linear-gradient(120deg, #2a1a1a, #1e1010);
+  border: 1px solid #3e1e1e;
+  border-radius: 12px;
+  padding: 12px;
+}
+.deal-live { font-size: 9px; color: #f87171; letter-spacing: 0.15em; display: flex; align-items: center; gap: 4px; margin-bottom: 5px; }
+.deal-dot  { width: 5px; height: 5px; background: #f87171; border-radius: 50%; animation: blink 1.2s infinite; }
+@keyframes blink { 0%,100%{opacity:1}50%{opacity:0.2} }
+.deal-name  { font-size: 13px; font-weight: 500; margin-bottom: 6px; }
+.deal-meta  { display: flex; gap: 8px; align-items: center; }
+.deal-timer { font-size: 15px; font-weight: 700; color: #f87171; }
+.badge { display: inline-block; padding: 2px 7px; border-radius: 4px; font-size: 9px; font-weight: 600; }
+.b-pt   { background: #1a2a1a; color: #4ade80; border: 1px solid #1e3e1e; }
+.b-deal { background: #2a1a1a; color: #f87171; border: 1px solid #3e1e1e; }
+
+.cat-row { display: flex; gap: 8px; overflow: hidden; padding: 0 14px 8px; }
+.cat-chip {
+  flex-shrink: 0;
+  background: #1c1c28; border: 1px solid #2a2a3a; border-radius: 8px;
+  padding: 7px 12px; font-size: 10px; text-align: center;
+}
+.cat-chip-icon { font-size: 14px; margin-bottom: 2px; }
+.plist { padding: 0 14px; }
+.pli {
+  display: flex; gap: 10px; background: #1c1c28; border-radius: 10px;
+  padding: 10px; margin-bottom: 8px; align-items: center;
+}
+.pli-thumb { width: 52px; height: 52px; background: linear-gradient(135deg,#1e1e30,#252540); border-radius: 7px; flex-shrink: 0; display:flex;align-items:center;justify-content:center;font-size:20px; }
+.pli-info { flex: 1; }
+.pli-brand { font-size: 9px; color: #4ade80; margin-bottom: 2px; }
+.pli-name  { font-size: 11px; font-weight: 500; margin-bottom: 4px; }
+.pli-price { font-size: 11px; color: #4ade80; font-weight: 600; }
+
+/* ── 버전3 전용 ── */
+/* 포인트 퍼스트 대시보드 */
+.pt-dashboard {
+  margin: 10px 14px;
+  background: linear-gradient(135deg, #1a1a2e, #141428);
+  border: 1px solid #2a2a4e;
+  border-radius: 14px;
+  padding: 16px;
+}
+.pt-dash-label { font-size: 9px; color: #818cf8; letter-spacing: 0.15em; margin-bottom: 4px; }
+.pt-dash-amt   { font-size: 28px; font-weight: 700; color: #818cf8; margin-bottom: 4px; }
+.pt-dash-sub   { font-size: 10px; color: #555; margin-bottom: 12px; }
+.pt-dash-bar   { background: #252540; border-radius: 6px; height: 6px; overflow: hidden; margin-bottom: 10px; }
+.pt-dash-fill  { height: 100%; background: linear-gradient(90deg, #6366f1, #818cf8); border-radius: 6px; width: 62%; }
+.pt-dash-row   { display: flex; gap: 6px; }
+.pt-action {
+  flex: 1; padding: 9px 0; border-radius: 9px; text-align: center; cursor: default;
+  font-size: 10px; font-weight: 600;
+}
+.pt-action-curation { background: rgba(129,140,248,0.15); border: 1px solid rgba(129,140,248,0.3); color: #818cf8; }
+.pt-action-market   { background: rgba(74,222,128,0.15); border: 1px solid rgba(74,222,128,0.3); color: #4ade80; }
+.pt-action-icon { font-size: 16px; display: block; margin-bottom: 4px; }
+
+.feed-item {
+  display: flex; gap: 10px; margin: 0 14px 10px;
+  background: #1c1c28; border-radius: 12px; padding: 10px;
+}
+.feed-img { width: 64px; height: 64px; background: linear-gradient(135deg,#1e1e30,#252540); border-radius: 8px; flex-shrink:0; display:flex;align-items:center;justify-content:center;font-size:22px; }
+.feed-info { flex: 1; }
+.feed-source {
+  display: inline-block; font-size: 9px; font-weight: 600; letter-spacing: 0.06em;
+  padding: 2px 7px; border-radius: 4px; margin-bottom: 4px;
+}
+.feed-source-curation { background: rgba(129,140,248,0.15); color: #818cf8; border: 1px solid rgba(129,140,248,0.25); }
+.feed-source-market   { background: rgba(74,222,128,0.15); color: #4ade80; border: 1px solid rgba(74,222,128,0.25); }
+.feed-name  { font-size: 12px; font-weight: 500; margin-bottom: 4px; line-height: 1.3; }
+.feed-price { font-size: 11px; color: #4ade80; }
+
+/* ── 버전 구분선 레이블 ── */
+.version-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin-bottom: 10px;
+}
+.v1-badge { background: rgba(129,140,248,0.15); color: #818cf8; border: 1px solid rgba(129,140,248,0.3); }
+.v2-badge { background: rgba(255,255,255,0.08); color: #ccc; border: 1px solid rgba(255,255,255,0.15); }
+.v3-badge { background: rgba(74,222,128,0.1); color: #4ade80; border: 1px solid rgba(74,222,128,0.25); }
+
+/* ── 서브 레이블 ── */
+.sub-toggle {
+  display: flex; gap: 8px; margin-bottom: 20px; width: 100%; max-width: 360px;
+}
+.sub-btn {
+  flex: 1; padding: 8px 0; border-radius: 8px; text-align: center;
+  font-size: 11px; font-weight: 500; cursor: pointer; transition: all 0.2s;
+  background: #1c1c28; border: 1px solid #2a2a3a; color: #666;
+}
+.sub-btn.on { background: #252545; border-color: #818cf8; color: #818cf8; }
+.sub-btn.on-green { background: #1a2a1a; border-color: #4ade80; color: #4ade80; }
+
+/* ── IA 다이어그램 ── */
+.ia-box {
+  width: 100%; max-width: 360px;
+  background: #111118;
+  border: 1px solid #1e1e2a;
+  border-radius: 12px;
+  padding: 14px;
+  margin-top: 20px;
+  font-size: 11px;
+}
+.ia-title { color: #555; letter-spacing: 0.1em; font-size: 9px; text-transform: uppercase; margin-bottom: 10px; }
+.ia-row { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
+.ia-node {
+  padding: 5px 10px; border-radius: 6px;
+  font-size: 10px; font-weight: 600; white-space: nowrap;
+}
+.ia-root    { background: rgba(129,140,248,0.15); color: #818cf8; border: 1px solid rgba(129,140,248,0.3); }
+.ia-market  { background: rgba(74,222,128,0.12); color: #4ade80; border: 1px solid rgba(74,222,128,0.25); }
+.ia-page    { background: #1c1c28; color: #aaa; border: 1px solid #2a2a3a; }
+.ia-arrow   { color: #444; font-size: 12px; margin-top: 5px; }
+.ia-children { display: flex; flex-wrap: wrap; gap: 5px; flex: 1; }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <div class="page-title">M:MALL <span>구조 비교</span></div>
+  <div class="page-sub">3가지 정보 구조(IA) 안 — 클릭으로 각 버전 내부 화면 전환</div>
+</div>
+
+<div class="compare-wrap">
+
+  <!-- ════════════════════════════════
+       버전 1: 현재 구조
+       M:MALL 메인 + 홈 배너/탭바로 오픈마켓 진입
+  ════════════════════════════════ -->
+  <div class="version-col">
+    <div class="version-label">
+      <div class="version-num">OPTION 01</div>
+      <div class="version-badge v1-badge">현재 구조</div>
+      <div class="version-name">M:MALL 메인 —<br>홈 배너 + 탭바 진입</div>
+      <div class="version-desc">M:MALL이 메인 앱이고 홈 화면 내 배너와 하단 탭바의 '오픈마켓' 탭으로 M:MARKET에 진입. 오픈마켓은 별도 공간처럼 느껴지나 M:MALL 안에 포함됨.</div>
+      <div class="pros-cons">
+        <div class="pro">M:MALL의 에디토리얼 감성이 첫 인상 선점</div>
+        <div class="pro">오픈마켓 노출이 맥락에 자연스럽게 삽입</div>
+        <div class="con">오픈마켓 목적 유저는 진입 단계가 1단계 더 깊음</div>
+        <div class="con">두 공간의 위계가 불명확할 수 있음</div>
+      </div>
+    </div>
+
+    <!-- 화면 전환 버튼 -->
+    <div class="sub-toggle" style="max-width:320px">
+      <div class="sub-btn on" id="v1-btn-mall" onclick="v1Show('mall')">M:MALL 홈</div>
+      <div class="sub-btn" id="v1-btn-mkt" onclick="v1Show('mkt')">M:MARKET</div>
+    </div>
+
+    <div class="phone">
+      <div class="phone-notch"></div>
+      <div class="phone-body">
+
+        <!-- V1: M:MALL 홈 -->
+        <div id="v1-mall">
+          <div class="status"><span>9:41</span><span>●●●</span></div>
+          <!-- 히어로 -->
+          <div class="hero" style="height:150px">
+            <div class="hero-bg"></div>
+            <div class="hero-glow"></div>
+            <div class="hero-inner">
+              <div class="hero-tag">EDITOR'S PICK</div>
+              <div class="hero-title">봄을 맞이하는<br><em>라이프스타일</em></div>
+              <div class="hero-sub">AESOP · MUJI · FRITZ</div>
+            </div>
+          </div>
+          <!-- 포인트 -->
+          <div class="pt-pill">
+            <div><div class="pt-pill-label">내 엠포인트</div><div class="pt-pill-amt">42,500P</div></div>
+            <div style="font-size:10px;color:#818cf8">사용 가능 →</div>
+          </div>
+          <!-- 오픈마켓 진입 배너 ★ -->
+          <div class="mkt-banner" onclick="v1Show('mkt')">
+            <div class="mkt-icon">🏪</div>
+            <div>
+              <div class="mkt-label">M:MARKET</div>
+              <div class="mkt-title">포인트 최대로 소진하기</div>
+              <div style="font-size:9px;color:#888;margin-top:2px">타임딜 · 생필품 · 브랜드 경쟁</div>
+            </div>
+            <div class="mkt-arrow">›</div>
+          </div>
+          <!-- 큐레이션 -->
+          <div class="sec">MD 큐레이션</div>
+          <div class="card-row">
+            <div class="mini-card"><div class="mini-card-img">🕯️</div><div class="mini-card-body"><div class="mini-card-brand">AESOP</div><div class="mini-card-name">Aromatique 캔들</div><div class="mini-card-price">42,500P</div></div></div>
+            <div class="mini-card"><div class="mini-card-img">☕</div><div class="mini-card-body"><div class="mini-card-brand">FRITZ</div><div class="mini-card-name">드립 세트</div><div class="mini-card-price">38,000P</div></div></div>
+            <div class="mini-card"><div class="mini-card-img">🌿</div><div class="mini-card-body"><div class="mini-card-brand">MUJI</div><div class="mini-card-name">에센셜 오일</div><div class="mini-card-price">24,000P</div></div></div>
+          </div>
+          <!-- 탭바 -->
+          <div class="tabbar">
+            <div class="ti on"><div class="ti-icon">🏠</div><span>홈</span></div>
+            <div class="ti"><div class="ti-icon">🏷️</div><span>브랜드</span></div>
+            <div class="ti"><div class="ti-icon">🎁</div><span>기프팅</span></div>
+            <div class="ti" onclick="v1Show('mkt')"><div class="ti-icon">🏪</div><span style="color:#4ade80;font-weight:600">오픈마켓</span></div>
+            <div class="ti"><div class="ti-icon">👤</div><span>마이</span></div>
+          </div>
+        </div>
+
+        <!-- V1: M:MARKET -->
+        <div id="v1-mkt" style="display:none">
+          <div class="status"><span>9:41</span><span>●●●</span></div>
+          <div style="display:flex;align-items:center;gap:8px;padding:8px 14px 4px;border-bottom:1px solid #1a1a26">
+            <div style="width:28px;height:28px;background:#1c1c28;border:1px solid #2a2a3a;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:13px;cursor:pointer" onclick="v1Show('mall')">←</div>
+            <div>
+              <div style="font-size:13px;font-weight:700;color:#4ade80">M:MARKET</div>
+              <div style="font-size:9px;color:#666">엠몰 내 오픈마켓</div>
+            </div>
+          </div>
+          <div class="pt-pill"><div><div class="pt-pill-label">내 엠포인트</div><div class="pt-pill-amt">42,500P</div></div><div style="font-size:10px;color:#4ade80">포인트 혜택 →</div></div>
+          <div class="timedeal-card">
+            <div class="deal-live"><div class="deal-dot"></div>LIVE DEAL</div>
+            <div class="deal-name">락토핏 골드 60포 × 2박스</div>
+            <div class="deal-meta"><div class="deal-timer">02:34:17</div><span class="badge b-pt">포인트 65%</span><span class="badge b-deal">할인 40%</span></div>
+          </div>
+          <div class="sec">카테고리</div>
+          <div class="cat-row">
+            <div class="cat-chip"><div class="cat-chip-icon">🏠</div>생필품</div>
+            <div class="cat-chip"><div class="cat-chip-icon">🥗</div>식품</div>
+            <div class="cat-chip"><div class="cat-chip-icon">💄</div>뷰티</div>
+            <div class="cat-chip"><div class="cat-chip-icon">📺</div>가전</div>
+          </div>
+          <div class="sec">포인트 적용률 TOP</div>
+          <div class="plist">
+            <div class="pli"><div class="pli-thumb">💊</div><div class="pli-info"><div class="pli-brand">종근당건강</div><div class="pli-name">락토핏 골드 60포</div><div class="pli-price">19,000P + 13,500원</div></div><span class="badge b-pt">65%</span></div>
+            <div class="pli"><div class="pli-thumb">🧺</div><div class="pli-info"><div class="pli-brand">피죤</div><div class="pli-name">섬유유연제 2L × 3</div><div class="pli-price">13,500P</div></div><span class="badge b-pt">60%</span></div>
+          </div>
+          <div class="tabbar">
+            <div class="ti on-green" onclick="v1Show('mall')"><div class="ti-icon" style="font-size:13px">←</div><span style="font-size:8px">M:MALL</span></div>
+            <div class="ti on-green"><div class="ti-icon">🏠</div><span>홈</span></div>
+            <div class="ti"><div class="ti-icon">📦</div><span>카테고리</span></div>
+            <div class="ti"><div class="ti-icon">⏰</div><span>타임딜</span></div>
+            <div class="ti"><div class="ti-icon">👤</div><span>마이</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="ia-box">
+      <div class="ia-title">Information Architecture</div>
+      <div class="ia-row">
+        <div class="ia-node ia-root">M:MALL 홈</div>
+        <div class="ia-arrow">→</div>
+        <div class="ia-children">
+          <div class="ia-node ia-page">브랜드 스토어</div>
+          <div class="ia-node ia-page">기프팅</div>
+          <div class="ia-node ia-page">기획전</div>
+          <div class="ia-node ia-market">M:MARKET ↗</div>
+        </div>
+      </div>
+      <div style="font-size:10px;color:#555;margin-top:6px;padding-left:4px">하단 탭바 진입 + 홈 배너 진입 (2개 경로)</div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════
+       버전 2: GNB 서비스 스위처
+       앱명 M mall, 상단에 M.curation / M.market 탭
+  ════════════════════════════════ -->
+  <div class="version-col" style="background:rgba(255,255,255,0.01)">
+    <div class="version-label">
+      <div class="version-num">OPTION 02</div>
+      <div class="version-badge v2-badge">GNB 서비스 스위처</div>
+      <div class="version-name">M mall —<br>M.curation / M.market 탭</div>
+      <div class="version-desc">앱 이름은 'M mall'. 상단 GNB에 M.curation / M.market 두 탭을 배치해 서비스 영역을 명시적으로 전환. 어떤 탭을 켜도 같은 앱 안에 있다는 느낌을 유지.</div>
+      <div class="pros-cons">
+        <div class="pro">두 공간의 동등한 위계 — 어느 탭이든 동일한 첫 인상</div>
+        <div class="pro">사용자가 목적에 따라 즉시 공간 전환 가능</div>
+        <div class="pro">브랜드 단일화 (M mall이라는 하나의 앱)</div>
+        <div class="con">첫 진입 시 어느 탭이 기본인지 선택 필요</div>
+        <div class="con">큐레이션 감성과 마켓 효율이 같은 레벨로 노출되어 감성 희석 우려</div>
+      </div>
+    </div>
+
+    <div class="sub-toggle" style="max-width:320px">
+      <div class="sub-btn on" id="v2-btn-cur" onclick="v2Show('curation')">M.curation</div>
+      <div class="sub-btn" id="v2-btn-mkt" onclick="v2Show('market')">M.market</div>
+    </div>
+
+    <div class="phone">
+      <div class="phone-notch"></div>
+      <div class="phone-body">
+
+        <!-- V2: M.curation -->
+        <div id="v2-curation">
+          <div class="status"><span>9:41</span><span>●●●</span></div>
+          <div class="app-header">
+            <div class="app-logo">M <span>mall</span></div>
+            <div style="font-size:10px;color:#818cf8">42,500P</div>
+          </div>
+          <!-- GNB 스위처 -->
+          <div class="gnb-switcher">
+            <div class="gnb-tab cur" onclick="v2Show('curation')">M.curation</div>
+            <div class="gnb-tab" onclick="v2Show('market')" style="color:#333">M.market</div>
+          </div>
+          <!-- 히어로 -->
+          <div class="hero" style="height:140px">
+            <div class="hero-bg"></div>
+            <div class="hero-glow"></div>
+            <div class="hero-inner">
+              <div class="hero-tag">EDITOR'S PICK</div>
+              <div class="hero-title">봄을 맞이하는<br><em>라이프스타일</em></div>
+              <div class="hero-sub">AESOP · MUJI · FRITZ</div>
+            </div>
+          </div>
+          <div class="sec">MD 큐레이션</div>
+          <div class="card-row">
+            <div class="mini-card"><div class="mini-card-img">🕯️</div><div class="mini-card-body"><div class="mini-card-brand">AESOP</div><div class="mini-card-name">Aromatique 캔들</div><div class="mini-card-price">42,500P</div></div></div>
+            <div class="mini-card"><div class="mini-card-img">☕</div><div class="mini-card-body"><div class="mini-card-brand">FRITZ</div><div class="mini-card-name">드립 세트</div><div class="mini-card-price">38,000P</div></div></div>
+            <div class="mini-card"><div class="mini-card-img">🌿</div><div class="mini-card-body"><div class="mini-card-brand">MUJI</div><div class="mini-card-name">에센셜 오일</div><div class="mini-card-price">24,000P</div></div></div>
+          </div>
+          <div class="sec">기프팅 추천</div>
+          <div style="margin:0 14px;background:#1a1a2e;border:1px solid #2a2a4e;border-radius:10px;padding:10px 12px">
+            <div style="font-size:9px;color:#818cf8;letter-spacing:0.1em;margin-bottom:4px">GIFTING HUB</div>
+            <div style="font-size:12px;font-weight:300">취향과 예산으로 선물 찾기</div>
+          </div>
+          <div class="tabbar">
+            <div class="ti on"><div class="ti-icon">🏠</div><span>홈</span></div>
+            <div class="ti"><div class="ti-icon">🏷️</div><span>브랜드</span></div>
+            <div class="ti"><div class="ti-icon">🎁</div><span>기프팅</span></div>
+            <div class="ti"><div class="ti-icon">🎪</div><span>기획전</span></div>
+            <div class="ti"><div class="ti-icon">👤</div><span>마이</span></div>
+          </div>
+        </div>
+
+        <!-- V2: M.market -->
+        <div id="v2-market" style="display:none">
+          <div class="status"><span>9:41</span><span>●●●</span></div>
+          <div class="app-header">
+            <div class="app-logo">M <span>mall</span></div>
+            <div style="font-size:10px;color:#4ade80">42,500P</div>
+          </div>
+          <!-- GNB 스위처 -->
+          <div class="gnb-switcher">
+            <div class="gnb-tab" onclick="v2Show('curation')" style="color:#333">M.curation</div>
+            <div class="gnb-tab cur-green" onclick="v2Show('market')">M.market</div>
+          </div>
+          <div class="pt-pill"><div><div class="pt-pill-label">내 엠포인트</div><div class="pt-pill-amt">42,500P</div></div><div style="font-size:10px;color:#4ade80">포인트 혜택 →</div></div>
+          <div class="timedeal-card">
+            <div class="deal-live"><div class="deal-dot"></div>LIVE DEAL</div>
+            <div class="deal-name">락토핏 골드 60포 × 2박스</div>
+            <div class="deal-meta"><div class="deal-timer">02:34:17</div><span class="badge b-pt">포인트 65%</span></div>
+          </div>
+          <div class="sec">카테고리</div>
+          <div class="cat-row">
+            <div class="cat-chip"><div class="cat-chip-icon">🏠</div>생필품</div>
+            <div class="cat-chip"><div class="cat-chip-icon">🥗</div>식품</div>
+            <div class="cat-chip"><div class="cat-chip-icon">💄</div>뷰티</div>
+            <div class="cat-chip"><div class="cat-chip-icon">📺</div>가전</div>
+          </div>
+          <div class="sec">포인트 적용률 TOP</div>
+          <div class="plist">
+            <div class="pli"><div class="pli-thumb">💊</div><div class="pli-info"><div class="pli-brand">종근당건강</div><div class="pli-name">락토핏 골드 60포</div><div class="pli-price">19,000P + 13,500원</div></div><span class="badge b-pt">65%</span></div>
+            <div class="pli"><div class="pli-thumb">🧺</div><div class="pli-info"><div class="pli-brand">피죤</div><div class="pli-name">섬유유연제 2L × 3</div><div class="pli-price">13,500P</div></div><span class="badge b-pt">60%</span></div>
+          </div>
+          <div class="tabbar">
+            <div class="ti on-green"><div class="ti-icon">🏠</div><span>홈</span></div>
+            <div class="ti"><div class="ti-icon">📦</div><span>카테고리</span></div>
+            <div class="ti"><div class="ti-icon">⏰</div><span>타임딜</span></div>
+            <div class="ti"><div class="ti-icon">💎</div><span>포인트</span></div>
+            <div class="ti"><div class="ti-icon">👤</div><span>마이</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="ia-box">
+      <div class="ia-title">Information Architecture</div>
+      <div class="ia-row" style="margin-bottom:8px">
+        <div class="ia-node ia-root" style="white-space:nowrap">M mall (앱)</div>
+        <div class="ia-arrow">→</div>
+        <div style="display:flex;flex-direction:column;gap:6px;flex:1">
+          <div style="display:flex;align-items:center;gap:5px">
+            <div class="ia-node" style="background:rgba(129,140,248,0.1);color:#818cf8;border-color:rgba(129,140,248,0.2)">M.curation 탭</div>
+            <div style="font-size:9px;color:#444">→ 브랜드·기프팅·기획전</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:5px">
+            <div class="ia-node" style="background:rgba(74,222,128,0.1);color:#4ade80;border-color:rgba(74,222,128,0.2)">M.market 탭</div>
+            <div style="font-size:9px;color:#444">→ 타임딜·카테고리·포인트</div>
+          </div>
+        </div>
+      </div>
+      <div style="font-size:10px;color:#555;margin-top:2px;padding-left:4px">GNB 탭 전환 (단일 앱 내 서비스 스위처)</div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════
+       버전 3: 포인트 퍼스트 통합 피드
+       홈이 포인트 대시보드, 피드에서 큐레이션/마켓 혼합 노출
+  ════════════════════════════════ -->
+  <div class="version-col">
+    <div class="version-label">
+      <div class="version-num">OPTION 03</div>
+      <div class="version-badge v3-badge">제안 구조</div>
+      <div class="version-name">포인트 퍼스트 —<br>통합 피드 + 출처 배지</div>
+      <div class="version-desc">홈 최상단에 '내 포인트 대시보드'를 배치하고, 바로 아래 두 개의 행동 유도 버튼(발견형 쇼핑 / 빠른 소진)으로 분기. 피드는 큐레이션·마켓 상품을 혼합 노출하되 출처 배지로 구분. 포인트 소진이라는 공통 목표를 전면에 내세운 구조.</div>
+      <div class="pros-cons">
+        <div class="pro">포인트 잔액을 항상 인지 → 소진 동기 강화</div>
+        <div class="pro">공간 분리 없이 두 성격의 상품을 자연스럽게 병치</div>
+        <div class="pro">사용자가 홈에서 쇼핑 목적을 스스로 선택</div>
+        <div class="con">큐레이션 감성이 마켓 상품에 희석될 위험</div>
+        <div class="con">두 공간의 독립적 브랜딩이 약해질 수 있음</div>
+      </div>
+    </div>
+
+    <div class="sub-toggle" style="max-width:320px">
+      <div class="sub-btn on" id="v3-btn-home" onclick="v3Show('home')">홈 (통합)</div>
+      <div class="sub-btn" id="v3-btn-curation" onclick="v3Show('curation')">발견형 진입</div>
+      <div class="sub-btn" id="v3-btn-market" onclick="v3Show('market')">소진형 진입</div>
+    </div>
+
+    <div class="phone">
+      <div class="phone-notch"></div>
+      <div class="phone-body">
+
+        <!-- V3: 통합 홈 -->
+        <div id="v3-home">
+          <div class="status"><span>9:41</span><span>●●●</span></div>
+          <div style="padding:8px 14px 4px;display:flex;justify-content:space-between;align-items:center">
+            <div style="font-size:14px;font-weight:600;letter-spacing:0.05em">M<span style="color:#818cf8">mall</span></div>
+            <div style="font-size:10px;color:#666">🔍</div>
+          </div>
+          <!-- 포인트 대시보드 -->
+          <div class="pt-dashboard">
+            <div class="pt-dash-label">MY M-POINT</div>
+            <div class="pt-dash-amt">42,500P</div>
+            <div class="pt-dash-sub">이달 소진 가능 포인트 · 만료 D-24</div>
+            <div class="pt-dash-bar"><div class="pt-dash-fill"></div></div>
+            <div class="pt-dash-row">
+              <div class="pt-action pt-action-curation" onclick="v3Show('curation')">
+                <span class="pt-action-icon">✦</span>
+                발견형 쇼핑
+              </div>
+              <div class="pt-action pt-action-market" onclick="v3Show('market')">
+                <span class="pt-action-icon">⚡</span>
+                빠른 소진
+              </div>
+            </div>
+          </div>
+          <!-- 통합 피드 -->
+          <div class="sec">오늘의 추천</div>
+          <div class="feed-item">
+            <div class="feed-img">🕯️</div>
+            <div class="feed-info">
+              <div class="feed-source feed-source-curation">HC CURATED</div>
+              <div class="feed-name">AESOP Aromatique 캔들 세트</div>
+              <div class="feed-price">42,500P</div>
+            </div>
+          </div>
+          <div class="feed-item">
+            <div class="feed-img">💊</div>
+            <div class="feed-info">
+              <div class="feed-source feed-source-market">OPEN MARKET</div>
+              <div class="feed-name">락토핏 골드 60포 × 2박스</div>
+              <div class="feed-price">19,000P + 13,500원 <span class="badge b-pt">65%</span></div>
+            </div>
+          </div>
+          <div class="feed-item">
+            <div class="feed-img">☕</div>
+            <div class="feed-info">
+              <div class="feed-source feed-source-curation">HC CURATED</div>
+              <div class="feed-name">FRITZ 스페셜티 드립 세트</div>
+              <div class="feed-price">38,000P</div>
+            </div>
+          </div>
+          <div class="tabbar">
+            <div class="ti on"><div class="ti-icon">🏠</div><span>홈</span></div>
+            <div class="ti" onclick="v3Show('curation')"><div class="ti-icon">✦</div><span>발견</span></div>
+            <div class="ti" onclick="v3Show('market')"><div class="ti-icon">⚡</div><span>소진</span></div>
+            <div class="ti"><div class="ti-icon">🎁</div><span>기프팅</span></div>
+            <div class="ti"><div class="ti-icon">👤</div><span>마이</span></div>
+          </div>
+        </div>
+
+        <!-- V3: 발견형 (큐레이션) -->
+        <div id="v3-curation" style="display:none">
+          <div class="status"><span>9:41</span><span>●●●</span></div>
+          <div style="display:flex;align-items:center;gap:8px;padding:8px 14px 6px;border-bottom:1px solid #1a1a26">
+            <div style="width:28px;height:28px;background:#1c1c28;border:1px solid #2a2a3a;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:13px;cursor:pointer" onclick="v3Show('home')">←</div>
+            <div>
+              <div style="font-size:13px;font-weight:600;color:#818cf8">✦ 발견형 쇼핑</div>
+              <div style="font-size:9px;color:#666">HC 큐레이션 중심</div>
+            </div>
+          </div>
+          <div class="hero" style="height:130px">
+            <div class="hero-bg"></div>
+            <div class="hero-glow"></div>
+            <div class="hero-inner">
+              <div class="hero-tag">EDITOR'S PICK</div>
+              <div class="hero-title">봄을 맞이하는<br><em>라이프스타일</em></div>
+            </div>
+          </div>
+          <div class="sec">MD 큐레이션</div>
+          <div class="card-row">
+            <div class="mini-card"><div class="mini-card-img">🕯️</div><div class="mini-card-body"><div class="mini-card-brand">AESOP</div><div class="mini-card-name">Aromatique 캔들</div><div class="mini-card-price">42,500P</div></div></div>
+            <div class="mini-card"><div class="mini-card-img">☕</div><div class="mini-card-body"><div class="mini-card-brand">FRITZ</div><div class="mini-card-name">드립 세트</div><div class="mini-card-price">38,000P</div></div></div>
+          </div>
+          <div class="sec">브랜드</div>
+          <div style="display:flex;gap:8px;overflow:hidden;padding:0 14px 8px">
+            <div style="flex-shrink:0;background:#1c1c28;border:1px solid #2a2a3a;border-radius:9px;padding:8px 12px;font-size:10px;font-weight:600">AESOP</div>
+            <div style="flex-shrink:0;background:#1c1c28;border:1px solid #2a2a3a;border-radius:9px;padding:8px 12px;font-size:10px;font-weight:600">BALMUDA</div>
+            <div style="flex-shrink:0;background:#1c1c28;border:1px solid #2a2a3a;border-radius:9px;padding:8px 12px;font-size:10px;font-weight:600">MUJI</div>
+          </div>
+          <div class="tabbar">
+            <div class="ti" onclick="v3Show('home')"><div class="ti-icon">🏠</div><span>홈</span></div>
+            <div class="ti on"><div class="ti-icon">✦</div><span>발견</span></div>
+            <div class="ti" onclick="v3Show('market')"><div class="ti-icon">⚡</div><span>소진</span></div>
+            <div class="ti"><div class="ti-icon">🎁</div><span>기프팅</span></div>
+            <div class="ti"><div class="ti-icon">👤</div><span>마이</span></div>
+          </div>
+        </div>
+
+        <!-- V3: 소진형 (마켓) -->
+        <div id="v3-market" style="display:none">
+          <div class="status"><span>9:41</span><span>●●●</span></div>
+          <div style="display:flex;align-items:center;gap:8px;padding:8px 14px 6px;border-bottom:1px solid #1a1a26">
+            <div style="width:28px;height:28px;background:#1c1c28;border:1px solid #2a2a3a;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:13px;cursor:pointer" onclick="v3Show('home')">←</div>
+            <div>
+              <div style="font-size:13px;font-weight:600;color:#4ade80">⚡ 빠른 소진</div>
+              <div style="font-size:9px;color:#666">브랜드 경쟁 · 타임딜 · 생필품</div>
+            </div>
+          </div>
+          <div class="pt-pill" style="margin-top:8px"><div><div class="pt-pill-label">소진 가능</div><div class="pt-pill-amt">42,500P</div></div><div style="font-size:10px;color:#4ade80">최고 혜택 보기 →</div></div>
+          <div class="timedeal-card">
+            <div class="deal-live"><div class="deal-dot"></div>LIVE DEAL</div>
+            <div class="deal-name">락토핏 골드 60포 × 2박스</div>
+            <div class="deal-meta"><div class="deal-timer">02:34:17</div><span class="badge b-pt">65%</span><span class="badge b-deal">40% OFF</span></div>
+          </div>
+          <div class="sec">포인트 적용률 TOP</div>
+          <div class="plist">
+            <div class="pli"><div class="pli-thumb">💊</div><div class="pli-info"><div class="pli-brand">종근당건강</div><div class="pli-name">락토핏 골드 60포</div><div class="pli-price">19,000P + 13,500원</div></div><span class="badge b-pt">65%</span></div>
+            <div class="pli"><div class="pli-thumb">🧺</div><div class="pli-info"><div class="pli-brand">피죤</div><div class="pli-name">섬유유연제 2L × 3</div><div class="pli-price">13,500P</div></div><span class="badge b-pt">60%</span></div>
+          </div>
+          <div class="tabbar">
+            <div class="ti" onclick="v3Show('home')"><div class="ti-icon">🏠</div><span>홈</span></div>
+            <div class="ti" onclick="v3Show('curation')"><div class="ti-icon">✦</div><span>발견</span></div>
+            <div class="ti on-green"><div class="ti-icon">⚡</div><span>소진</span></div>
+            <div class="ti"><div class="ti-icon">🎁</div><span>기프팅</span></div>
+            <div class="ti"><div class="ti-icon">👤</div><span>마이</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="ia-box">
+      <div class="ia-title">Information Architecture</div>
+      <div class="ia-row">
+        <div class="ia-node ia-root" style="white-space:nowrap">홈 (포인트 대시보드)</div>
+        <div class="ia-arrow">→</div>
+        <div style="display:flex;flex-direction:column;gap:6px;flex:1">
+          <div style="display:flex;align-items:center;gap:5px">
+            <div class="ia-node" style="background:rgba(129,140,248,0.1);color:#818cf8;border-color:rgba(129,140,248,0.2)">✦ 발견형 탭</div>
+            <div style="font-size:9px;color:#444">브랜드·큐레이션·기프팅</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:5px">
+            <div class="ia-node" style="background:rgba(74,222,128,0.1);color:#4ade80;border-color:rgba(74,222,128,0.2)">⚡ 소진형 탭</div>
+            <div style="font-size:9px;color:#444">타임딜·카테고리·비교</div>
+          </div>
+          <div style="font-size:9px;color:#555">+ 홈 피드: 두 공간 혼합 노출 (배지 구분)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /compare-wrap -->
+
+<script>
+function v1Show(view) {
+  document.getElementById('v1-mall').style.display = view==='mall' ? 'block' : 'none';
+  document.getElementById('v1-mkt').style.display  = view==='mkt'  ? 'block' : 'none';
+  document.getElementById('v1-btn-mall').className = 'sub-btn' + (view==='mall' ? ' on' : '');
+  document.getElementById('v1-btn-mkt').className  = 'sub-btn' + (view==='mkt'  ? ' on' : '');
+}
+function v2Show(view) {
+  document.getElementById('v2-curation').style.display = view==='curation' ? 'block' : 'none';
+  document.getElementById('v2-market').style.display   = view==='market'   ? 'block' : 'none';
+  document.getElementById('v2-btn-cur').className = 'sub-btn' + (view==='curation' ? ' on' : '');
+  document.getElementById('v2-btn-mkt').className = 'sub-btn' + (view==='market'   ? ' on' : '');
+}
+function v3Show(view) {
+  ['home','curation','market'].forEach(v => {
+    document.getElementById('v3-'+v).style.display = v===view ? 'block' : 'none';
+  });
+  document.getElementById('v3-btn-home').className     = 'sub-btn' + (view==='home'     ? ' on' : '');
+  document.getElementById('v3-btn-curation').className = 'sub-btn' + (view==='curation' ? ' on' : '');
+  document.getElementById('v3-btn-market').className   = 'sub-btn' + (view==='market'   ? ' on' : '');
+}
+</script>
+</body>
+</html>

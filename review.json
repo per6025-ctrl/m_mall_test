@@ -1,0 +1,215 @@
+{
+  "meta": {
+    "topic": "엠몰 (M:MALL) 리뉴얼 — 기획-UX 정합성 검토",
+    "generated_at": "2026-03-30T10:00:00+09:00",
+    "reviewer": "design-reviewer",
+    "plan_ref": "plan.json",
+    "ux_ref": "ux.json"
+  },
+
+  "scores": {
+    "coverage": {
+      "score": 7,
+      "max": 10,
+      "comment": "엠몰 must_have 8개 중 기획전 상세 화면 독립 설계 누락. 오픈마켓 must_have 8개 중 셀러 대시보드(CMS) 화면 및 브랜드 샵인샵 독립 화면이 screens 배열에서 누락되어 커버리지가 완전하지 않다. 고객 접점 화면은 충실히 설계되었으나 운영자(셀러) 접점이 빠졌다."
+    },
+    "consistency": {
+      "score": 8,
+      "max": 10,
+      "comment": "두 공간의 톤앤매너 차별화(에디토리얼 vs 효율·목적), 포인트 가시성 원칙, 현대카드 디자인 DNA 적용이 design_principles와 screens 전반에 걸쳐 일관되게 반영되어 있다. 단, 두 공간 간 크로스 배너(오픈마켓→엠몰 에디토리얼 진입, 엠몰→오픈마켓 타임딜 배너) 설계가 design_principles에는 명시되었으나 개별 screens의 key_elements와 interactions에서 구체적으로 설계되지 않아 일관성이 부분적으로 흔들린다."
+    },
+    "flow_logic": {
+      "score": 7,
+      "max": 10,
+      "comment": "4개 페르소나 모두 persona_scenarios에 매핑되었고 user_flows 각 단계도 dead end 없이 구매 완료까지 이어진다. 그러나 flow_3(이수빈)의 flow_name에 '타임딜 탐색'이 언급되나 실제 단계에 타임딜 진입이 없고, 단계 6의 '법인 영수증 확인'은 어떤 화면에서도 UI가 설계되지 않아 흐름과 화면 설계 간 불일치가 발생한다. 이수빈의 핵심 needs인 '법인카드 처리 편의'가 UX에서 실제로 해소되지 않는다."
+    }
+  },
+
+  "feature_coverage": {
+    "mmall_must_have": {
+      "total": 8,
+      "covered": [
+        "브랜드 스토어 페이지",
+        "큐레이션 에디토리얼",
+        "기프팅 허브",
+        "엠포인트 전액 결제 및 포인트+카드 복합 결제",
+        "회원 등급별 전용 할인 및 선구매 혜택",
+        "상품 위시리스트 및 공유 기능",
+        "브랜드 팔로우 및 신상품 알림"
+      ],
+      "partial": [
+        "테마 기획전 — 정보구조(IA)에는 탭이 있으나 screens 배열에 기획전 상세 독립 화면 없음"
+      ],
+      "missing": [],
+      "coverage_rate": 87.5
+    },
+    "open_market_must_have": {
+      "total": 8,
+      "covered": [
+        "할인율순/포인트 적용률순/인기순/낮은 가격순 정렬 필터",
+        "카테고리 탐색",
+        "빠른 재구매(원클릭 재주문)",
+        "브랜드별 타임딜 및 단기 특가(고객 접점 화면에서 반영)",
+        "엠포인트 전액/부분 결제 + 현대카드 할인 병행 적용"
+      ],
+      "partial": [
+        "브랜드 샵인샵 페이지 — 카테고리 목록에 진입 링크만 존재하고 독립 screens 화면 없음"
+      ],
+      "missing": [
+        "셀러 대시보드(CMS) — 브랜드 자율 가격·포인트 적용률 설정, 상품 등록, 재고 관리, 매출 리포트 화면이 screens에 없음"
+      ],
+      "coverage_rate": 68.75
+    }
+  },
+
+  "persona_coverage": {
+    "covered": ["김지연", "박민준", "이수빈", "최현아"],
+    "missing": [],
+    "coverage_rate": 100
+  },
+
+  "flow_issues": [
+    {
+      "flow_id": "flow_3",
+      "issue": "flow_name에 '타임딜 탐색'이 명시되어 있으나 실제 6단계 어디에도 타임딜 화면 진입 단계가 없다. flow_name과 실제 단계 불일치.",
+      "severity": "minor"
+    },
+    {
+      "flow_id": "flow_3",
+      "issue": "단계 6 '법인 영수증 확인'이 이수빈의 핵심 needs이지만, screens 어떤 화면(결제 완료, 주문 내역)에도 법인 영수증 UI 또는 이 기능이 설계되어 있지 않다. 흐름에서 약속한 기능이 화면 설계에서 누락된 상태다.",
+      "severity": "major"
+    },
+    {
+      "flow_id": "flow_4",
+      "issue": "최현아 flow_4 단계 7에 'SNS 공유'가 명시되어 있으나, linked_features에는 '공유 기능'이 연결되지 않았다. screen_mmall_product_detail에 공유 기능은 있으나 flow 연계가 누락.",
+      "severity": "minor"
+    }
+  ],
+
+  "business_model_reflection": {
+    "reflected": [
+      "거래 수수료 — 결제 흐름 전반에서 구조적으로 반영",
+      "엠몰 프리미엄 입점비 — 브랜드 스토어 현대카드 디자인 템플릿 지면으로 반영",
+      "포인트 유통 수익 — 포인트 소진 가이드, 포인트 적용률 TOP 상품, 배틀 배너로 포인트 소진 유도 설계"
+    ],
+    "partial": [
+      "광고비(메인 노출 슬롯 등) — 홈 화면 구조는 있으나 어떤 슬롯이 광고 슬롯인지 UX 설계에서 명시적으로 구분되어 있지 않음"
+    ],
+    "not_reflected": [
+      "셀러 대시보드 프리미엄 구독 — 셀러 대시보드 화면 자체가 screens에 없어 이 수익 모델이 UX에서 구현되지 않음",
+      "현대카드 신규 회원 유치 연계 — 비회원 진입 시나리오, 카드 발급 유도 화면 또는 CTA가 어떤 화면에도 설계되어 있지 않음"
+    ]
+  },
+
+  "differentiation_visibility": {
+    "visible": [
+      "현대카드 MD 엄선 배지 — 브랜드 스토어, 상품 카드, 기프팅 허브 등 핵심 화면에 일관 노출",
+      "브랜드 간 포인트 적용률 경쟁 — 배틀 배너(오픈마켓 홈), 타 브랜드 비교 위젯(상품 상세)으로 시각화",
+      "에디토리얼 큐레이션 감성 — 풀블리드 히어로 배너, MD 코멘트, 브랜드 스토리 텍스트로 구현",
+      "포인트 가시성 — 잔액·적용가·절감액을 결제 전 모든 핵심 화면에서 노출"
+    ],
+    "not_visible": [
+      "두 공간 크로스 연결 — design_principles에 '오픈마켓에서 엠몰 에디토리얼 진입 유도, 엠몰에서 오픈마켓 타임딜 크로스 배너'가 명시되었으나 어떤 개별 화면의 key_elements/interactions에도 구체적으로 설계되어 있지 않음",
+      "기프팅이 신규 트래픽 유입 경로 — plan.json의 핵심 가정(기프팅 허브가 주요 신규 트래픽 경로)이 UX에서 외부 진입점(앱 외부 공유, 딥링크 등) 설계 없이 앱 내 탐색 중심으로만 설계됨"
+    ]
+  },
+
+  "assumption_checks": [
+    {
+      "assumption": "오픈마켓 브랜드 자율 포인트 적용률 설정으로 자연스러운 가격 경쟁 발생 (risk: high)",
+      "ux_reflection": "배틀 배너, 비교 위젯으로 경쟁 결과는 고객에게 노출되나, 브랜드가 실제로 자율 설정하는 셀러 대시보드 화면이 누락되어 있어 경쟁 메커니즘의 공급 측 UX가 미검증 상태",
+      "severity": "major",
+      "note": "리스크가 'high'인 가정임에도 공급자(셀러) 접점 화면이 설계되지 않아 UX에서 이 가정을 검증할 수단이 부재"
+    },
+    {
+      "assumption": "두 공간의 명확한 분리가 고객 혼란 없이 각 공간의 가치를 강화 (risk: medium)",
+      "ux_reflection": "엠몰/오픈마켓 간 전환 진입점이 design_principles에만 언급되고 screens에서 구체화되지 않음. 사용자가 두 공간을 어떻게 넘나드는지 UX 흐름이 설계되지 않아 분리와 연결의 균형이 검증되지 않음",
+      "severity": "major",
+      "note": "plan.json에서 트리 테스트로 검증 예정인 가정인데, 현 UX 설계에서 공간 전환 UI가 명시되지 않아 설계 단계 검증이 불가"
+    },
+    {
+      "assumption": "기프팅 큐레이션 기능이 엠몰의 주요 신규 트래픽 유입 경로 (risk: medium)",
+      "ux_reflection": "기프팅 허브 화면은 잘 설계되었으나, 외부(SNS, 카카오 공유 등)에서 기프팅 허브로 직접 진입하는 딥링크나 공유 진입점이 UX에서 설계되지 않음",
+      "severity": "minor",
+      "note": "앱 내 전환율 지표만으로는 신규 트래픽 유입 가정을 검증하기 어려움"
+    }
+  ],
+
+  "suggestions": [
+    {
+      "id": "s1",
+      "priority": "high",
+      "area": "UX",
+      "title": "셀러 대시보드(CMS) 화면 설계 누락",
+      "description": "오픈마켓의 핵심 차별화 포인트인 '브랜드 자율 포인트 적용률 설정 및 가격 경쟁' 메커니즘은 셀러 대시보드가 실제로 동작해야 성립한다. plan.json에서 risk: high로 분류한 가정(자율 설정 → 자연스러운 경쟁)을 검증하려면 셀러 접점 화면이 반드시 필요하다. 현재 screens 배열에 셀러 대시보드가 전혀 존재하지 않는다.",
+      "action": "오픈마켓 셀러 대시보드 화면을 screens에 추가한다. 최소 구성: (1) 상품 등록/수정 폼, (2) 포인트 적용률 설정 슬라이더 + 경쟁 브랜드 현황 비교, (3) 타임딜 등록 폼, (4) 매출 리포트 요약. 브랜드 샵인샵도 독립 screen으로 설계할 것."
+    },
+    {
+      "id": "s2",
+      "priority": "high",
+      "area": "정합성",
+      "title": "이수빈 flow_3: '법인 영수증 확인' 단계가 화면 설계에 없음",
+      "description": "flow_3 단계 6에서 '법인 영수증 확인'을 완료로 처리하고 있으나, 결제 화면(screen_mmarket_checkout, screen_mmall_checkout), 주문 완료 화면 어디에도 법인 영수증 UI나 linked_features가 없다. 이수빈 페르소나의 핵심 needs('법인카드 처리 편의')가 흐름에서는 약속되었지만 화면 설계에서 해소되지 않는 불일치가 발생한다.",
+      "action": "결제 화면 또는 주문 완료 화면에 '법인 영수증 발행 / 세금계산서 요청' UI 요소를 추가한다. linked_features에 해당 기능 명세를 반영하고, persona_scenarios의 moment_of_delight도 이에 맞게 업데이트한다."
+    },
+    {
+      "id": "s3",
+      "priority": "high",
+      "area": "정합성",
+      "title": "두 공간 간 크로스 배너 화면 구현 누락",
+      "description": "design_principles에 '오픈마켓에서 엠몰 에디토리얼 진입 유도, 엠몰에서 오픈마켓 타임딜 크로스 배너 노출'이 명시되어 있으나, screen_mmall_home과 screen_mmarket_home의 key_elements와 interactions 어디에도 크로스 배너가 설계되지 않았다. 두 공간의 유기적 연결이라는 핵심 차별화 포인트가 실제 화면에서 구현되지 않는다.",
+      "action": "screen_mmall_home의 key_elements에 '오픈마켓 타임딜 크로스 배너(오늘의 타임딜 미리보기)'를, screen_mmarket_home에 '엠몰 에디토리얼 진입 유도 배너(이달의 에디터 픽)'를 각각 추가하고 interactions에 화면 전환 경로를 설계한다."
+    },
+    {
+      "id": "s4",
+      "priority": "medium",
+      "area": "UX",
+      "title": "기획전 상세 화면이 screens에 독립 항목으로 없음",
+      "description": "plan.json의 key_pages에 '기획전 상세'가 명시되어 있고 ux.json의 IA에도 mmall_exhibition 탭이 있다. 그러나 screens 배열에는 기획전 상세 전용 화면이 없다. flow_3(이수빈)은 '기획전 탭 진입 — 시즌 기획전 상세 확인'을 경유하는데 대응 화면이 없다.",
+      "action": "screen_mmall_exhibition 화면을 screens에 추가한다. key_elements 최소 구성: 기획전 테마 커버 비주얼, 에디토리얼 설명, 포함 상품 그리드, 기간 표시. flow_3의 단계 2를 해당 화면에 연결한다."
+    },
+    {
+      "id": "s5",
+      "priority": "medium",
+      "area": "정합성",
+      "title": "비회원 진입 경로 및 카드 발급 유도 UX 부재",
+      "description": "plan.json의 revenue_streams에 '현대카드 신규 회원 유치 연계'가 수익 모델로 명시되어 있으나, ux.json 어떤 화면에도 비회원 상태에서의 진입 시나리오, 회원 가입 유도 CTA, 카드 발급 연계 화면이 설계되어 있지 않다. 기프팅 허브 등은 SNS 공유를 통해 비회원이 진입할 가능성이 있는 화면이다.",
+      "action": "비회원 접근 시나리오를 최소 한 가지(예: 기프팅 허브 외부 공유 링크 진입) 이상 user_flows에 추가하고, 해당 화면에 현대카드 회원 가입 또는 카드 발급 유도 배너를 설계한다."
+    },
+    {
+      "id": "s6",
+      "priority": "medium",
+      "area": "UX",
+      "title": "브랜드 샵인샵 독립 화면 설계 필요",
+      "description": "plan.json의 open_market key_pages에 '브랜드 샵인샵 (브랜드별 미니 스토어)'이 명시되어 있고 screen_mmarket_category에도 진입 링크가 있다. 그러나 screens 배열에 독립 화면이 없어 실제 구조와 콘텐츠가 설계되어 있지 않다.",
+      "action": "screen_mmarket_shopinshop 화면을 screens에 추가한다. key_elements 최소 구성: 브랜드 헤더(로고+소개), 브랜드 자체 프로모션 배너, 상품 목록(정렬 필터 포함), 타임딜 중인 상품 강조 표시."
+    },
+    {
+      "id": "s7",
+      "priority": "low",
+      "area": "정합성",
+      "title": "flow_3 flow_name과 실제 단계 불일치",
+      "description": "flow_3의 이름이 '이수빈 — 타임딜 탐색 후 대량 선물 구매'이나 실제 6단계 중 타임딜 탐색 단계가 없다. 이름만 보면 오픈마켓 타임딜 → 엠몰 연계 흐름처럼 읽혀 의도가 불명확하다.",
+      "action": "flow_name을 '이수빈 — 기획전·기프팅 허브에서 대량 선물 구매'로 수정하거나, 또는 실제로 타임딜 탐색 단계를 flow에 포함하여 이름과 내용을 일치시킨다."
+    },
+    {
+      "id": "s8",
+      "priority": "low",
+      "area": "UX",
+      "title": "flow_4(최현아) SNS 공유 linked_features 연결 누락",
+      "description": "flow_4 단계 7에서 SNS 공유가 핵심 moment_of_delight인데, screen_mmall_product_detail의 linked_features에 '상품 위시리스트 및 공유 기능'이 있으나 flow_4의 flow steps와 해당 화면의 interactions가 명시적으로 연결되지 않아 추적이 불명확하다.",
+      "action": "flow_4의 단계 7을 특정 screen(screen_mmall_product_detail 또는 결제 완료 화면)의 공유 interaction과 명시적으로 연결한다. 결제 완료 화면에 SNS 공유 CTA를 key_elements에 추가하는 것도 고려한다."
+    }
+  ],
+
+  "next_steps": [
+    "셀러 대시보드(CMS) 화면 설계 완료 후 오픈마켓 UX 재검토 — 공급자 접점 없이 개발 착수 시 브랜드 자율 포인트 경쟁 메커니즘 구현 불가",
+    "이수빈 페르소나의 법인 영수증/세금계산서 기능을 결제 화면 또는 주문 완료 화면에 반영 후 flow_3 재검증",
+    "두 공간 크로스 배너 위치와 노출 조건(등급, 포인트 잔액 등)을 화면 설계에 명시하고 사용자 인터뷰로 두 공간 인지 혼란 여부 확인 (plan.json의 트리 테스트 가정 검증)",
+    "기획전 상세, 브랜드 샵인샵, 결제 완료 화면을 screens에 추가하여 핵심 전환 경로의 설계 공백 보완",
+    "오픈마켓 파일럿 운영 전 셀러 대시보드 포인트 적용률 설정 UI를 프로토타입으로 제작하여 실제 브랜드 담당자와 사용성 테스트 진행 — risk: high 가정의 사전 검증",
+    "비회원 진입 시나리오 1건 이상 추가하여 현대카드 신규 회원 유치 연계 수익 모델의 UX 근거 마련"
+  ],
+
+  "summary": "엠몰 리뉴얼 UX 설계는 두 공간(에디토리얼 엠몰 / 효율 오픈마켓)의 컨셉 분리, 포인트 가시성 원칙, 현대카드 디자인 DNA 적용 측면에서 기획 의도를 충실하게 반영하였으며, 4개 페르소나 모두 persona_scenarios에 매핑되어 주요 구매 흐름이 완성되어 있다. 그러나 오픈마켓의 핵심 수익·차별화 메커니즘인 셀러 대시보드(CMS) 화면이 screens에서 완전히 누락되어 있어, 브랜드 자율 포인트 경쟁이라는 plan.json의 risk-high 가정이 UX에서 구현 불가한 상태이다. 이수빈 페르소나의 핵심 needs인 법인 영수증 기능이 흐름에서는 언급되었으나 화면 설계에서 누락되었고, 두 공간의 크로스 배너가 design_principles에만 명시된 채 실제 화면에서 구현되지 않았다. 개발 착수 전 셀러 대시보드 설계, 법인 영수증 UI 추가, 크로스 배너 화면 반영의 세 가지 Critical/Major 항목을 우선 해소해야 하며, 기획전 상세와 브랜드 샵인샵의 독립 화면 설계도 병행되어야 한다."
+}
